@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bảng Dự Toán Chi Phí Xây Nhà - UDC 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #7C3AED;
+    --primary-dark: #5B21B6;
+    --primary-light: #A78BFA;
+    --accent: #F59E0B;
+    --accent2: #EF4444;
+    --bg: #0F0C29;
+    --bg2: #1a1540;
+    --card: rgba(255,255,255,0.07);
+    --card-border: rgba(255,255,255,0.12);
+    --text: #F1F0FF;
+    --text-muted: #A9A4C9;
+    --red-bg: rgba(239,68,68,0.15);
+    --red-border: rgba(239,68,68,0.4);
+    --input-bg: rgba(255,255,255,0.06);
+    --input-border: rgba(255,255,255,0.15);
+    --input-focus: #7C3AED;
+  }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: linear-gradient(135deg, #0F0C29 0%, #302B63 50%, #24243e 100%);
+    min-height: 100vh;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  .header {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 16px 24px;
+    text-align: center;
+    position: relative;
+  }
+
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .logo-img {
+    width: 64px;
+    height: auto;
+  }
+
+  .header-title h1 {
+    font-size: clamp(18px, 3.5vw, 26px);
+    font-weight: 800;
+    background: linear-gradient(90deg, #fff 0%, var(--primary-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.2;
+  }
+
+  .header-title .subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .company-info {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .company-info span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* ALERT */
+  .alert-banner {
+    max-width: 860px;
+    margin: 20px auto 0;
+    padding: 0 16px;
+  }
+
+  .alert {
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .alert strong { color: #FCA5A5; font-weight: 700; display: block; margin-bottom: 2px; }
+  .alert p { color: #FCA5A5; opacity: 0.85; font-size: 13px; }
+
+  /* MAIN */
+  .main {
+    max-width: 860px;
+    margin: 20px auto 40px;
+    padding: 0 16px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 4px;
+    margin-bottom: 20px;
+    border: 1px solid var(--card-border);
+  }
+
+  .tab-btn {
+    padding: 12px 20px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(124,58,237,0.4);
+  }
+
+  .tab-btn:hover:not(.active) {
+    color: var(--text);
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 28px;
+    backdrop-filter: blur(10px);
+  }
+
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-light);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  /* FORM */
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .form-label span.req { color: var(--accent2); margin-left: 2px; }
+
+  .form-input, .form-select {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 15px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+
+  .form-input::placeholder { color: var(--text-muted); }
+
+  .form-input:focus, .form-select:focus {
+    border-color: var(--input-focus);
+    box-shadow: 0 0 0 3px rgba(124,58,237,0.2);
+  }
+
+  .form-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A9A4C9' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 42px;
+    cursor: pointer;
+  }
+
+  .form-select option {
+    background: #302B63;
+    color: var(--text);
+  }
+
+  /* CONTACT GROUP */
+  .contact-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 540px) {
+    .contact-group { grid-template-columns: 1fr; }
+  }
+
+  /* CHECKBOX GRID */
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+  }
+
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+  }
+
+  .checkbox-item:hover {
+    border-color: var(--primary-light);
+    background: rgba(124,58,237,0.1);
+  }
+
+  .checkbox-item input[type="checkbox"] {
+    width: 18px; height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* SUBMIT BTN */
+  .btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #7C3AED 0%, #5B21B6 100%);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+    box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+    letter-spacing: 0.3px;
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(124,58,237,0.55);
+  }
+
+  .btn-submit:active { transform: translateY(0); }
+
+  /* RESULT PANEL */
+  .result-panel {
+    display: none;
+    margin-top: 24px;
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.35);
+    border-radius: 14px;
+    padding: 24px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+
+  .result-panel.show { display: block; }
+
+  .result-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-light);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .result-item {
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .result-item .label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .result-item .value {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .result-item.highlight .value {
+    font-size: 22px;
+    background: linear-gradient(90deg, #A78BFA, #7C3AED);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .result-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 12px 14px;
+    line-height: 1.7;
+  }
+
+  .result-note strong { color: var(--accent); }
+
+  /* CTA bottom */
+  .cta-contact {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, rgba(245,158,11,0.15) 0%, rgba(245,158,11,0.05) 100%);
+    border: 1px solid rgba(245,158,11,0.3);
+    border-radius: 10px;
+    font-size: 14px;
+    color: #FCD34D;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-top">
+      <img class="logo-img" src="data:image/png;base64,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" alt="UDC Logo">
+      <div class="header-title">
+        <h1>🏠 Bảng Dự Toán Chi Phí Xây Nhà Thông Minh 2026</h1>
+        <div class="subtitle">Tính toán chính xác · Minh bạch từng đồng · Tránh vượt dự toán</div>
+      </div>
+    </div>
+    <div class="company-info">
+      <span>🏢 CÔNG TY XÂY DỰNG UDC</span>
+      <span>📍 126 Đường N4, Khu Nội Hóa 2, P. Đông Hòa, TP.HCM</span>
+      <span>📞 0987 285 667 | 0917 18 07 84</span>
+    </div>
+  </div>
+</header>
+
+<!-- ALERT -->
+<div class="alert-banner">
+  <div class="alert">
+    <span class="alert-icon">⚠️</span>
+    <div>
+      <strong>Cảnh Báo Biến Động Giá 2026</strong>
+      <p>Dự toán có thể điều chỉnh ±20-35% tùy khu vực và mặt bằng thi công theo chính sách nhà nước.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('xay-moi', this)">🏗️ Xây Mới</button>
+    <button class="tab-btn" onclick="switchTab('sua-chua', this)">🔧 Sửa Chữa / Cải Tạo</button>
+  </div>
+
+  <!-- TAB: XÂY MỚI -->
+  <div id="xay-moi" class="tab-content active">
+    <div class="card">
+      <div class="card-title">📋 Thông Tin Dự Án Xây Mới</div>
+
+      <div class="form-group">
+        <label class="form-label">1. Diện tích xây dựng (m²) <span class="req">*</span></label>
+        <input type="number" id="xm-dientich" class="form-input" placeholder="Ví dụ: 100" min="20" max="5000">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">2. Số tầng xây dựng <span class="req">*</span></label>
+        <input type="number" id="xm-sotang" class="form-input" placeholder="Ví dụ: 3" min="1" max="20">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">3. Khu vực xây dựng <span class="req">*</span></label>
+        <select id="xm-khuvuc" class="form-select">
+          <option value="">-- Chọn khu vực --</option>
+          <option value="1.0">TP.HCM / Hà Nội (trung tâm)</option>
+          <option value="0.95">TP.HCM / Hà Nội (ngoại thành)</option>
+          <option value="0.9">Tỉnh thành lớn (Đà Nẵng, Cần Thơ...)</option>
+          <option value="0.82">Tỉnh thành trung bình</option>
+          <option value="0.75">Vùng xa/Nông thôn</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">4. Mức độ hoàn thiện <span class="req">*</span></label>
+        <select id="xm-hoanthien" class="form-select">
+          <option value="">-- Chọn mức độ --</option>
+          <option value="3.5">Bàn giao thô (móng, tường, mái)</option>
+          <option value="5.5">Hoàn thiện cơ bản (sơn, sàn, điện nước)</option>
+          <option value="8.0">Hoàn thiện đầy đủ (nội thất cơ bản)</option>
+          <option value="12.0">Cao cấp / Biệt thự</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">5. Thông tin liên hệ</label>
+        <div class="contact-group">
+          <input type="email" id="xm-email" class="form-input" placeholder="Email của bạn *">
+          <input type="tel" id="xm-sdt" class="form-input" placeholder="Số điện thoại *">
+        </div>
+        <div style="margin-top:10px">
+          <input type="text" id="xm-diachi" class="form-input" placeholder="Địa chỉ nơi xây dựng (không bắt buộc)">
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="tinhXayMoi()">
+        📊 Tính Dự Toán Ngay
+      </button>
+
+      <div id="result-xaymoi" class="result-panel">
+        <div class="result-title">✅ Kết Quả Dự Toán Xây Mới</div>
+        <div class="result-grid" id="xm-result-grid"></div>
+        <div class="result-note" id="xm-result-note"></div>
+        <div class="cta-contact">
+          💬 <strong>Nhận tư vấn miễn phí:</strong> Gọi ngay <strong>0987 285 667</strong> hoặc email <strong>xaydungudc.vn@gmail.com</strong> để được báo giá chính xác tại công trình.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: SỬA CHỮA -->
+  <div id="sua-chua" class="tab-content">
+    <div class="card">
+      <div class="card-title">🔧 Thông Tin Sửa Chữa / Cải Tạo</div>
+
+      <div class="form-group">
+        <label class="form-label">1. Mức độ sửa chữa / cải tạo <span class="req">*</span></label>
+        <select id="sc-mucdo" class="form-select">
+          <option value="">-- Chọn mức độ --</option>
+          <option value="0.8">Sửa nhẹ (sơn lại, vá tường, thay ngói...)</option>
+          <option value="1.5">Sửa vừa (thay cửa, sàn, điện nước một phần)</option>
+          <option value="2.8">Cải tạo lớn (đập, xây lại một phần)</option>
+          <option value="4.5">Cải tạo toàn bộ (tương đương xây mới)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">2. Hạng mục cần sửa <span class="req">*</span> (Chọn nhiều mục)</label>
+        <div class="checkbox-grid">
+          <label class="checkbox-item"><input type="checkbox" value="son"> Sơn – trần – thạch cao</label>
+          <label class="checkbox-item"><input type="checkbox" value="dien"> Điện – nước</label>
+          <label class="checkbox-item"><input type="checkbox" value="vs"> Nhà vệ sinh</label>
+          <label class="checkbox-item"><input type="checkbox" value="bep"> Bếp</label>
+          <label class="checkbox-item"><input type="checkbox" value="san"> Thay sàn / xử lý thấm – nứt</label>
+          <label class="checkbox-item"><input type="checkbox" value="cua"> Cửa – cổng – hàng rào</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">3. Diện tích khu vực sửa (m²) <span class="req">*</span></label>
+        <input type="number" id="sc-dientich" class="form-input" placeholder="Ví dụ: 60 (diện tích khu vực cần sửa)" min="5">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">4. Tình trạng nhà hiện hữu <span class="req">*</span></label>
+        <select id="sc-tinhtrang" class="form-select">
+          <option value="">-- Chọn tuổi nhà --</option>
+          <option value="1.0">Nhà mới xây dưới 5 năm</option>
+          <option value="1.1">Nhà 5–10 năm</option>
+          <option value="1.25">Nhà 10–20 năm</option>
+          <option value="1.4">Nhà trên 20 năm</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">5. Thông tin liên hệ</label>
+        <div class="contact-group">
+          <input type="email" id="sc-email" class="form-input" placeholder="Email của bạn *">
+          <input type="tel" id="sc-sdt" class="form-input" placeholder="Số điện thoại *">
+        </div>
+        <div style="margin-top:10px">
+          <input type="text" id="sc-diachi" class="form-input" placeholder="Địa chỉ nơi sửa chữa (không bắt buộc)">
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="tinhSuaChua()">
+        📊 Tính Dự Toán Ngay
+      </button>
+
+      <div id="result-suachua" class="result-panel">
+        <div class="result-title">✅ Kết Quả Dự Toán Sửa Chữa</div>
+        <div class="result-grid" id="sc-result-grid"></div>
+        <div class="result-note" id="sc-result-note"></div>
+        <div class="cta-contact">
+          💬 <strong>Nhận tư vấn miễn phí:</strong> Gọi ngay <strong>0987 285 667</strong> hoặc email <strong>xaydungudc.vn@gmail.com</strong> để được báo giá chính xác tại công trình.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function fmt(n) {
+  return new Intl.NumberFormat('vi-VN').format(Math.round(n)) + ' đồng';
+}
+
+function fmtB(n) {
+  if (n >= 1e9) return (n/1e9).toFixed(2) + ' tỷ';
+  if (n >= 1e6) return (n/1e6).toFixed(0) + ' triệu';
+  return new Intl.NumberFormat('vi-VN').format(n);
+}
+
+function tinhXayMoi() {
+  const dt = parseFloat(document.getElementById('xm-dientich').value);
+  const st = parseFloat(document.getElementById('xm-sotang').value);
+  const kv = parseFloat(document.getElementById('xm-khuvuc').value);
+  const ht = parseFloat(document.getElementById('xm-hoanthien').value);
+
+  if (!dt || !st || !kv || !ht) {
+    alert('Vui lòng điền đầy đủ các trường bắt buộc (*)');
+    return;
+  }
+
+  // Đơn giá xây dựng cơ bản (triệu/m²)
+  const donGia = ht * kv; // triệu/m²
+  const tongDT = dt * st;
+  const chiPhiXD = tongDT * donGia * 1e6;
+
+  const thap = chiPhiXD * 0.85;
+  const cao = chiPhiXD * 1.2;
+  const phi = chiPhiXD * 0.08; // phí thiết kế + giám sát ~8%
+  const duthau = chiPhiXD * 0.1;
+
+  const grid = document.getElementById('xm-result-grid');
+  grid.innerHTML = `
+    <div class="result-item"><div class="label">Tổng diện tích sàn</div><div class="value">${(dt*st).toLocaleString('vi-VN')} m²</div></div>
+    <div class="result-item highlight"><div class="label">Chi phí dự kiến</div><div class="value">~${fmtB(chiPhiXD)}</div></div>
+    <div class="result-item"><div class="label">Khoảng dao động</div><div class="value">${fmtB(thap)} – ${fmtB(cao)}</div></div>
+    <div class="result-item"><div class="label">Đơn giá/m² sàn</div><div class="value">${fmtB(donGia*1e6)}/m²</div></div>
+    <div class="result-item"><div class="label">Phí thiết kế + giám sát</div><div class="value">~${fmtB(phi)}</div></div>
+    <div class="result-item"><div class="label">Dự phòng phát sinh (10%)</div><div class="value">~${fmtB(duthau)}</div></div>
+  `;
+
+  document.getElementById('xm-result-note').innerHTML = `
+    <strong>📌 Lưu ý quan trọng:</strong> Đây là dự toán sơ bộ dựa trên đơn giá thị trường 2026. 
+    Chi phí thực tế phụ thuộc vào <strong>thiết kế cụ thể, vật liệu lựa chọn và địa hình công trình</strong>. 
+    UDC sẽ khảo sát thực tế và báo giá chính xác <strong>hoàn toàn miễn phí</strong> trước khi ký hợp đồng.
+  `;
+
+  const panel = document.getElementById('result-xaymoi');
+  panel.classList.add('show');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function tinhSuaChua() {
+  const md = parseFloat(document.getElementById('sc-mucdo').value);
+  const dt = parseFloat(document.getElementById('sc-dientich').value);
+  const tt = parseFloat(document.getElementById('sc-tinhtrang').value);
+
+  if (!md || !dt || !tt) {
+    alert('Vui lòng điền đầy đủ các trường bắt buộc (*)');
+    return;
+  }
+
+  const checks = document.querySelectorAll('#sua-chua .checkbox-grid input:checked');
+  const soHangMuc = checks.length || 1;
+
+  const donGia = md * tt * (1 + soHangMuc * 0.05); // triệu/m²
+  const chiPhi = dt * donGia * 1e6;
+  const thap = chiPhi * 0.8;
+  const cao = chiPhi * 1.3;
+  const duthau = chiPhi * 0.1;
+
+  const grid = document.getElementById('sc-result-grid');
+  grid.innerHTML = `
+    <div class="result-item"><div class="label">Diện tích sửa chữa</div><div class="value">${dt.toLocaleString('vi-VN')} m²</div></div>
+    <div class="result-item highlight"><div class="label">Chi phí dự kiến</div><div class="value">~${fmtB(chiPhi)}</div></div>
+    <div class="result-item"><div class="label">Khoảng dao động</div><div class="value">${fmtB(thap)} – ${fmtB(cao)}</div></div>
+    <div class="result-item"><div class="label">Số hạng mục sửa</div><div class="value">${soHangMuc} hạng mục</div></div>
+    <div class="result-item"><div class="label">Đơn giá/m²</div><div class="value">${fmtB(donGia*1e6)}/m²</div></div>
+    <div class="result-item"><div class="label">Dự phòng phát sinh</div><div class="value">~${fmtB(duthau)}</div></div>
+  `;
+
+  document.getElementById('sc-result-note').innerHTML = `
+    <strong>📌 Lưu ý:</strong> Chi phí sửa chữa biến động nhiều hơn xây mới do phụ thuộc vào 
+    <strong>tình trạng thực tế công trình</strong>. UDC sẽ khảo sát và báo giá cụ thể <strong>miễn phí</strong> 
+    sau khi xem xét hiện trạng nhà.
+  `;
+
+  const panel = document.getElementById('result-suachua');
+  panel.classList.add('show');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+</script>
+</body>
+</html>
